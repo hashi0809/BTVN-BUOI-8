@@ -1,0 +1,132 @@
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: Arial, sans-serif;
+background: #f2f2f2;
+padding: 40px 20px;
+}
+.layout {
+display: flex;
+gap: 20px;
+justify-content: center;
+flex-wrap: wrap;
+max-width: 1000px;
+margin: 0 auto;
+}
+.card {
+position: relative;
+width: 280px;
+background: #ffffff;
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+animation: hien 0.6s ease both;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+transform: translateY(-6px);
+box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+.card:nth-child(2) {
+border-top: 4px solid #2563eb;
+}
+.card:nth-child(1) .thumb {
+background: #dbeafe;
+}
+.card:nth-child(2) .thumb {
+background: #dcfce7;
+}
+.card:nth-child(3) .thumb {
+background: #ffedd5;
+}
+.card::before {
+content: "−20%";
+position: absolute;
+top: 12px;
+left: 12px;
+z-index: 1;
+background: #d0021b;
+color: #ffffff;
+padding: 4px 10px;
+border-radius: 20px;
+font-size: 13px;
+font-weight: bold;
+}
+.card:nth-child(2)::before {
+content: "MỚI";
+background: #16a34a;
+}
+.card:nth-child(3)::before {
+content: "HOT";
+background: #ea580c;
+}
+.thumb {
+height: 160px;
+}
+.noi-dung {
+padding: 16px;
+}
+.noi-dung h3 {
+font-size: 18px;
+color: #111111;
+}
+.noi-dung h3::after {
+content: "";
+display: block;
+width: 40px;
+height: 3px;
+background: #2563eb;
+margin-top: 8px;
+}
+.mo-ta {
+margin-top: 10px;
+font-size: 14px;
+color: #555555;
+line-height: 1.5;
+}
+.gia {
+margin-top: 12px;
+font-size: 18px;
+font-weight: bold;
+color: #d0021b;
+}
+.gia del {
+font-size: 14px;
+font-weight: normal;
+color: #999999;
+margin-left: 6px;
+}
+button {
+width: 100%;
+margin-top: 14px;
+padding: 10px;
+background: #2563eb;
+color: #ffffff;
+border: none;
+border-radius: 8px;
+font-size: 15px;
+cursor: pointer;
+transition: background 0.3s ease;
+}
+button:hover {
+background: #1d4ed8;
+}
+@keyframes hien {
+from {
+opacity: 0;
+transform: translateY(12px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+@media (max-width: 640px) {
+.layout {
+flex-direction: column;
+align-items: center;
+}
+}
